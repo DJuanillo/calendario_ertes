@@ -1,5 +1,7 @@
 {
+  "version": 1,
   "actualizado": "2026-12-14",
-  "descripcion": "Dias oficiales del calendario laboral. Formato: fecha AAAA-MM-DD -> tipo (festivo, vacaciones, erte_colectivo, erte_individual, curso, industrial, permiso, libre_sabado, sabado_produccion, otros).",
+  "mensaje": "",
+  "descripcion": "Dias oficiales del calendario laboral. Formato: fecha AAAA-MM-DD -> tipo (festivo, vacaciones, erte_colectivo, erte_individual, curso, industrial, permiso, libre_sabado, sabado_produccion, otros). Al publicar cambios: subir version y poner en mensaje el aviso que veran los companeros (ej: Se han actualizado los dias de vacaciones).",
   "dias": {}
 }

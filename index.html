@@ -194,6 +194,15 @@
         </div>
     </div>
 
+    <!-- MODAL AVISO DE ACTUALIZACIÓN DE DÍAS OFICIALES -->
+    <div id="modal-actualizacion" class="modal-overlay">
+        <div class="modal-contenido">
+            <h3>📅 Calendario actualizado</h3>
+            <p id="texto-actualizacion"></p>
+            <button id="btn-aceptar-actualizacion">Aceptar</button>
+        </div>
+    </div>
+
     <script>
         const nombresMeses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
         
@@ -262,8 +271,31 @@
                 const json = await res.json();
                 datosOficiales = json.dias || {};
                 cargarDatos();
+                comprobarAvisoActualizacion(json);
             } catch (e) {
                 // Sin conexión: se sigue con los datos locales.
+            }
+        }
+
+        // Aviso cuando se publica una versión nueva de datos.json con mensaje.
+        // La primera vez se guarda la versión sin avisar; después, cada versión
+        // nueva con mensaje muestra el aviso una sola vez, hasta que se acepta.
+        function comprobarAvisoActualizacion(json) {
+            const version = json.version || 0;
+            const vista = localStorage.getItem('mi_calendario_datos_version');
+            if (vista === null) {
+                localStorage.setItem('mi_calendario_datos_version', String(version));
+                return;
+            }
+            if (Number(vista) !== version && json.mensaje) {
+                document.getElementById('texto-actualizacion').innerText = json.mensaje;
+                document.getElementById('modal-actualizacion').style.display = 'flex';
+                document.getElementById('btn-aceptar-actualizacion').onclick = () => {
+                    localStorage.setItem('mi_calendario_datos_version', String(version));
+                    document.getElementById('modal-actualizacion').style.display = 'none';
+                };
+            } else if (Number(vista) !== version) {
+                localStorage.setItem('mi_calendario_datos_version', String(version));
             }
         }
 
