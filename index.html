@@ -203,6 +203,7 @@
         let modoEdicion = false;
         let diasSeleccionados = new Set();
         let esPrimeraCarga = true; 
+        let datosOficiales = {};
 
         const selectorTurno = document.getElementById('selector-turno');
         const turnoGuardado = localStorage.getItem('mi_calendario_turno') || 'B';
@@ -233,6 +234,37 @@
 
         function guardarDatosStorage(datosObj) {
             localStorage.setItem('mi_calendario_dias', JSON.stringify(datosObj));
+        }
+
+        // Días oficiales publicados en datos.json: su tipo manda sobre la marca local,
+        // pero se conservan las horas extra y notas de cada usuario.
+        function obtenerDatosCombinados() {
+            const locales = obtenerDatosStorage();
+            const combinados = {};
+            for (let f in locales) combinados[f] = { ...locales[f] };
+            for (let f in datosOficiales) {
+                const oficial = datosOficiales[f];
+                const tipo = typeof oficial === 'string' ? oficial : oficial.tipo;
+                if (!tipo) continue;
+                combinados[f] = {
+                    tipo: tipo,
+                    extra: combinados[f] ? (combinados[f].extra || 0) : 0,
+                    notas: combinados[f] ? (combinados[f].notas || '') : ''
+                };
+            }
+            return combinados;
+        }
+
+        async function cargarDatosOficiales() {
+            try {
+                const res = await fetch('datos.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return;
+                const json = await res.json();
+                datosOficiales = json.dias || {};
+                cargarDatos();
+            } catch (e) {
+                // Sin conexión: se sigue con los datos locales.
+            }
         }
 
         function obtenerTurnoDia(fechaObj) {
@@ -358,7 +390,7 @@
         function dibujarCalendario(ano) {
             const contenedor = document.getElementById('contenedor-calendario');
             contenedor.innerHTML = ''; 
-            const todosLosDatos = obtenerDatosStorage();
+            const todosLosDatos = obtenerDatosCombinados();
             
             const fechaHoyObj = new Date();
             const strHoy = `${fechaHoyObj.getFullYear()}-${String(fechaHoyObj.getMonth() + 1).padStart(2, '0')}-${String(fechaHoyObj.getDate()).padStart(2, '0')}`;
@@ -662,6 +694,7 @@
         }
 
         cargarDatos();
+        cargarDatosOficiales();
     </script>
 </body>
 </html>

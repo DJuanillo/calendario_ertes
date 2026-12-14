@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calendario-app-v5';
+const CACHE_NAME = 'calendario-app-v6';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -33,6 +33,10 @@ self.addEventListener('activate', (event) => {
 
 // Respuesta: Sirve los archivos desde la caché cuando no hay conexión
 self.addEventListener('fetch', (event) => {
+  if (event.request.url.includes('datos.json')) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((response) => {
       return response || fetch(event.request);
