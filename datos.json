@@ -1,7 +1,20 @@
 {
-  "version": 1,
-  "actualizado": "2026-12-14",
-  "mensaje": "",
+  "version": 2,
+  "actualizado": "2026-12-16",
+  "mensaje": "ERTE de enero 2027 (Vehículos): 7, 8, 11-15, 18, 19 y 25. Jornada industrial: 4 y 5 de enero.",
   "descripcion": "Dias oficiales del calendario laboral. Formato: fecha AAAA-MM-DD -> tipo (festivo, vacaciones, erte_colectivo, erte_individual, curso, industrial, permiso, libre_sabado, sabado_produccion, otros). Al publicar cambios: subir version y poner en mensaje el aviso que veran los companeros (ej: Se han actualizado los dias de vacaciones).",
-  "dias": {}
+  "dias": {
+    "2027-01-04": "industrial",
+    "2027-01-05": "industrial",
+    "2027-01-07": "erte_colectivo",
+    "2027-01-08": "erte_colectivo",
+    "2027-01-11": "erte_colectivo",
+    "2027-01-12": "erte_colectivo",
+    "2027-01-13": "erte_colectivo",
+    "2027-01-14": "erte_colectivo",
+    "2027-01-15": "erte_colectivo",
+    "2027-01-18": "erte_colectivo",
+    "2027-01-19": "erte_colectivo",
+    "2027-01-25": "erte_colectivo"
+  }
 }
